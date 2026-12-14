@@ -4,26 +4,30 @@
 
     <div class="row">
         <h1 class="fw-bolder mb-5 col-11">Edit User</h1>
-        <form class="">
+        <form method="POST" action="{{ route('blogsEditUser', $user->id) }}">
+            @CSRF
             <div class="mb-3 col-6">
                 <label for="exampleInputEmail1" class="form-label">Name</label>
-                <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="userEditName">
+                <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="name" value="{{ old('name', $user->name) }}">
             </div>
             <div class="mb-3 col-6">
                 <label for="exampleInputPassword1" class="form-label">Email</label>
-                <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="userEditEmail">
+                <input type="email" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" name="email" value="{{ old('email', $user->email) }}">
             </div>
-            <div class="col-6">
+             <div class="col-6">
                 <div class="input-group mb-3">
-                    <select class="form-select" id="inputGroupSelect01">
-                        <option selected>Choose...</option>
-                        <option value="1">One</option>
-                        <option value="2">Two</option>
-                        <option value="3">Three</option>
+                    <select class="form-select" id="inputGroupSelect01" name="status">
+                        <option value="" @selected(blank(old('status', $user->status)))>No Status</option>
+                        @foreach ($statuses as $status)
+                            <option value="{{ $status->id }}" @selected(old('status', $user->status) == $status->id)>
+                                {{ $status->status }}
+                            </option>
+                        @endforeach
                     </select>
                 </div>
             </div>
             <button type="submit" class="btn btn-dark col-1">Submit</button>
+            <a href="{{ route('blogsUserList') }}" class="col-1 btn btn-xs text-secondary">Cancel</a>
         </form>
     </div>
 

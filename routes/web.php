@@ -24,7 +24,7 @@ Route::group(['prefix' => 'users'], function() {
 
     # Edit user
     Route::get('{id}/edit', [BlogEditUser::class, 'index'])->name('blogsEditUser');
-    Route::post('{id}/edit', [BlogEditUser::class, 'editUser'])->name('blogsEditUser');
+    Route::post('{id}/edit', [BlogEditUser::class, 'editUser'])->name('blogsUpdateUser');
 });
 
 Route::get('blogs', [Blogs::class, 'index'])->name('blogs');
