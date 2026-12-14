@@ -1,14 +1,14 @@
 @extends('common.blog.main')
 
 @section('content')
-    <style>
-        .btn-xs {
-            height: 40px;
-        }
-    </style>
-
     <div>
-        <h1 class="fw-bolder mb-5">Users</h1>
+        <div class="row">
+            <h1 class="fw-bolder mb-5 col-11">Users</h1>
+            <button type="button" class="btn btn-dark col-1 btn-xs">
+                <a href="{{ route('blogsCreateUser') }}" class="text-decoration-none text-white">Add User</a>
+            </button>
+        </div>
+
         @if ($success_status == "success")
             <div class="row">
                 <div class="p-3 text-success-emphasis bg-success-subtle rounded-3 mb-3">
@@ -23,7 +23,32 @@
             </div>
         @endif
 
-        <form method="POST" action="{{route('blogsUserList')}}">
+        <form method="GET" action="{{ route('blogsUserList') }}">
+            <div class="row">
+                <div class="col-8">
+                    <div class="input-group flex-nowrap">
+                        <span class="input-group-text" id="addon-wrapping">🔎</span>
+                        <input type="text" class="form-control" placeholder="Search name or email" aria-label="Search name or email" aria-describedby="addon-wrapping" name="q" value="{{ request('q') }}">
+                    </div>
+                </div>
+                <div class="col-2">
+                    <div class="input-group mb-3">
+                        <select class="form-select" id="inputGroupSelect01" name="status_id">
+                            <option value="none" @selected(request('status_id') === 'none')>No Status</option>
+                            @foreach ($statuses as $status)
+                                <option value="{{ $status->id }}" @selected(request('status_id') == $status->id)>
+                                    {{ $status->status }}
+                                </option>
+                            @endforeach
+                        </select>
+                    </div>
+                </div>
+                    <button type="submit" class="col-1 btn btn-dark btn-xs">Filter</button>
+                    <a href="{{ route('blogsUserList') }}" class="col-1 btn btn-xs">Reset</a>
+            </div>
+        </form>
+
+       <!--  <form method="POST" action="{{route('blogsUserList')}}">
         @CSRF
             <div class="container">
                 <div class="row">
@@ -38,7 +63,7 @@
                     <button type="submit" class="btn btn-dark col-md-4 mt-3 btn-xs align-self-center">Submit</button>
                 </div>
             </div>
-        </form>
+        </form> -->
 
         <div class="row">
             <table class="table">
@@ -46,15 +71,40 @@
                     <tr>
                     <th scope="col">First</th>
                     <th scope="col">Email</th>
+                    <th scope="col">Status</th>
                     <th scope="col">Blogs</th>
+                    <th></th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($blogUsers as $user)
                         <tr>
-                        <td>{{$user->name}}</td>
+                        <td class="">{{$user->name}}</td>
                         <td>{{$user->email}}</td>
-                        <td>{{$user->blog_count}} {{Str::plural('post', $user->blog_count)}}</td> <!-- turns "post" into plural form depending on the blog count idk how they do it, prolly a LUT -->
+                        <td>
+                            <x-status-pill :status-id="$user->status" :label="$user->statusInfo?->status"/> 
+                        </td>
+                        <td class="col">
+                            <div class="bg-primary text-primary p-2 rounded-pill" 
+                            style="
+                                --bs-bg-opacity: .25;
+                                width: 64px;
+                            ">
+                                {{$user->blog_count}} {{Str::plural('post', $user->blog_count)}}
+                            </div>
+                        </td> <!-- turns "post" into plural form depending on the blog count idk how they do it, prolly a LUT -->
+                        <td>
+                            <div class="d-flex">
+                                <form method="POST" action="{{ route('blogsEditUser', $user->id) }}">
+                                    @CSRF
+                                    <button type="submit" class="btn text-primary">Edit</button>
+                                </form>
+                                <form method="POST"> <!-- Adrianne ikaw na rito pati sa flash message -->
+                                    @CSRF
+                                    <button type="submit" class="btn text-danger">Delete</button>
+                                </form>
+                            </div>
+                        </td>
                         </tr>
                     @empty
                         <tr>

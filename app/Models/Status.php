@@ -12,7 +12,7 @@ class Status extends Model
     use HasFactory;
     protected $fillable = ['display_name'];
 
-    public function user() {
-        return $this->hasMany(User::class);
+    public function blog_user() {
+        return $this->hasMany(BlogUser::class, 'status');
     }
 }
