@@ -6,7 +6,7 @@ use App\Http\Controllers\BlogUserList;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
+    return redirect()->route('blogs');
 });
 
 # BLOGS ROUTES
@@ -18,5 +18,5 @@ Route::post('blogs/create', [BlogAdd::class, 'addBlog'])->name('blogsCreate');
 
 // 404 fallback
 Route::fallback(function() {
-    return redirect()->route('home');
+    return redirect()->route('blogs');
 });
