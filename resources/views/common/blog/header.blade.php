@@ -36,5 +36,6 @@
         </div>
     </div>
 </nav>
+<hr>
 </body>
 </html>
