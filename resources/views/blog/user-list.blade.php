@@ -1,24 +1,21 @@
 @extends('common.blog.main')
 
 @section('content')
+<!-- @dump(session()->all()) -->
+
+
     <div>
         <div class="row">
             <h1 class="fw-bolder mb-5 col-11">Users</h1>
-            <button type="button" class="btn btn-dark col-1 btn-xs">
-                <a href="{{ route('blogsCreateUser') }}" class="text-decoration-none text-white">Add User</a>
+            <button type="button" class="btn btn-dark col-1 btn-xs" onclick="window.location='{{ route('blogsCreateUser') }}'">
+                Add User
             </button>
         </div>
 
-        @if ($success_status == "success")
+        @if (session('status'))
             <div class="row">
                 <div class="p-3 text-success-emphasis bg-success-subtle rounded-3 mb-3">
-                    User saved.
-                </div>
-            </div>
-        @elseif ($success_status == "failed")
-            <div class="row">
-                <div class="p-3 text-danger-emphasis bg-danger-subtle rounded-3 mb-3">
-                    Failed to save user.
+                    {{ session('status') }}
                 </div>
             </div>
         @endif
@@ -34,7 +31,7 @@
                 <div class="col-2">
                     <div class="input-group mb-3">
                         <select class="form-select" id="inputGroupSelect01" name="status_id">
-                            <option value="none" @selected(request('status_id') === 'none')>No Status</option>
+                            <option value="" @selected(request('status_id') === 'none')>No Status</option>
                             @foreach ($statuses as $status)
                                 <option value="{{ $status->id }}" @selected(request('status_id') == $status->id)>
                                     {{ $status->status }}
@@ -44,26 +41,9 @@
                     </div>
                 </div>
                     <button type="submit" class="col-1 btn btn-dark btn-xs">Filter</button>
-                    <a href="{{ route('blogsUserList') }}" class="col-1 btn btn-xs">Reset</a>
+                    <a href="{{ route('blogsUserList') }}" class="col-1 btn btn-xs text-secondary">Reset</a>
             </div>
         </form>
-
-       <!--  <form method="POST" action="{{route('blogsUserList')}}">
-        @CSRF
-            <div class="container">
-                <div class="row">
-                    <div class="mb-3 col-md-4">
-                        <label for="floatingInput" class="form-label">Name</label>
-                        <input type="text" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" placeholder="Juan Dela Cruz" name="blogUserName">
-                    </div>
-                    <div class="mb-3 col-md-4">
-                        <label for="exampleInputPassword1" class="form-label">Email</label>
-                        <input type="email" class="form-control" id="exampleInputPassword1" placeholder="juan.delacruz@example.com" name="blogUserEmail">
-                    </div>
-                    <button type="submit" class="btn btn-dark col-md-4 mt-3 btn-xs align-self-center">Submit</button>
-                </div>
-            </div>
-        </form> -->
 
         <div class="row">
             <table class="table">

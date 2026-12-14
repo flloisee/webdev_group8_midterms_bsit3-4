@@ -7,7 +7,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class BlogUser extends Model
 {
-    //use HasFactory;
+    public $timestamps = false; // excludes created_at and updated_at
+    protected $fillable = [
+        'name',
+        'email',
+        'status'
+    ];
+
     public function blog() {
         return $this->hasMany(Blog::class, 'user_id'); // second arg tells laravel or Eloquent (idrk which) to not guess the FK, and use the one I gave it 
         // used for user posted blogs count

@@ -17,10 +17,10 @@ Route::get('/', function () {
 Route::group(['prefix' => 'users'], function() {
     # User list
     Route::get('', [BlogUserList::class, 'index'])->name('blogsUserList');
-    Route::post('', [BlogUserList::class, 'addUser'])->name('blogsUserList');
 
     # Create user
     Route::get('/create', [BlogCreateUser::class, 'index'])->name('blogsCreateUser');
+    Route::post('/create', [BlogCreateUser::class, 'addUser'])->name('blogsCreateUser');
 
     # Edit user
     Route::get('{id}/edit', [BlogEditUser::class, 'index'])->name('blogsEditUser');
