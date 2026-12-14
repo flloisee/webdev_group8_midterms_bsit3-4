@@ -75,14 +75,9 @@
                         </td> <!-- turns "post" into plural form depending on the blog count idk how they do it, prolly a LUT -->
                         <td>
                             <div class="d-flex">
-                                <form method="POST" action="{{ route('blogsEditUser', $user->id) }}">
-                                    @CSRF
-                                    <button type="submit" class="btn text-primary">Edit</button>
-                                </form>
-                                <form method="POST"> <!-- Adrianne ikaw na rito pati sa flash message -->
-                                    @CSRF
-                                    <button type="submit" class="btn text-danger">Delete</button>
-                                </form>
+                                <a href="{{ route('blogsEditUser', $user->id) }}" class="btn text-primary ">Edit</a>
+                                <a href="#" class="btn text-danger">Delete</a>
+                                
                             </div>
                         </td>
                         </tr>
