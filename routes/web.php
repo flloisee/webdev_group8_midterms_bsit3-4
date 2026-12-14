@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\BlogAdd;
+use App\Http\Controllers\BlogCreateUser;
+use App\Http\Controllers\BlogEditUser;
 use App\Http\Controllers\Blogs;
 use App\Http\Controllers\BlogUserList;
 use Illuminate\Support\Facades\Route;
@@ -10,9 +12,22 @@ Route::get('/', function () {
 });
 
 # BLOGS ROUTES
+
+# User Group
+Route::group(['prefix' => 'users'], function() {
+    # User list
+    Route::get('', [BlogUserList::class, 'index'])->name('blogsUserList');
+    Route::post('', [BlogUserList::class, 'addUser'])->name('blogsUserList');
+
+    # Create user
+    Route::get('/create', [BlogCreateUser::class, 'index'])->name('blogsCreateUser');
+
+    # Edit user
+    Route::get('{id}/edit', [BlogEditUser::class, 'index'])->name('blogsEditUser');
+    Route::post('{id}/edit', [BlogEditUser::class, 'editUser'])->name('blogsEditUser');
+});
+
 Route::get('blogs', [Blogs::class, 'index'])->name('blogs');
-Route::get('blogs/users', [BlogUserList::class, 'index'])->name('blogsUserList');
-Route::post('blogs/users', [BlogUserList::class, 'addUser'])->name('blogsUserList');
 Route::get('blogs/create', [BlogAdd::class, 'index'])->name('blogsCreate');
 Route::post('blogs/create', [BlogAdd::class, 'addBlog'])->name('blogsCreate');
 
