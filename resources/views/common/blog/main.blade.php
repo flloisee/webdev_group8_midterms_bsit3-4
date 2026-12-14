@@ -5,6 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
+
+    <style>
+        .btn-xs {
+            height: 40px;
+        }
+    </style>
 </head>
 <body>
     @include('common.blog.header')
