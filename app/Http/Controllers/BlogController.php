@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Blog;
+use App\Models\BlogUser;
+use Exception;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+
+class BlogController extends Controller
+{
+    public function index(Request $request) {
+        $authors = BlogUser::all();
+
+        $blogs = Blog::with('blog_user')
+            ->when($request->filled('q'), function ($query) use ($request) {
+                return $query->where('title', 'like', '%'.$request->string('q').'%')
+                    ->orWhere('description','like', '%'.$request->string('q').'%');
+                })
+            ->when($request->filled('author'), function ($query) use ( $request) {
+                return $query->where('user_id', $request->input('author'))
+                    ->whereNotNull('user_id');
+                })
+            ->when($request->filled('category'), function ($query) use ( $request) {
+                return $query->where('category', $request->input('category'))
+                    ->whereNotNull('category');
+                })
+            ->orderByDesc('created_at')
+            ->paginate(9)
+            ->withQueryString();
+        return view('blog.blogs', compact('blogs', 'authors'));
+    }
+
+
+    public function addBlogView() {
+        $blogUsers = DB::table('blog_users')->get();
+        $success_status = null;
+        return view('blog.add-blog', compact('blogUsers', 'success_status'));
+    }
+
+    public function addBlog(Request $request) {
+
+        if ($request->input("blogUser") == "0" || $request->isNotFilled("blogTitle") || $request->isNotFilled("blogDesc")) {
+            $success_status = "failed";
+
+            $blogs = DB::table('blog_users')->get();
+            return view('blog.add-blog', compact('blogs', 'success_status'));
+        } 
+
+        try {
+            Blog::create([
+                    'user_id' => $request->input("blogUser"),
+                    'title' => $request->input("blogTitle"),
+                    'description' => $request->input("blogDesc"),
+                    'body' => $request->input("blogBody"),
+                    'category' => $request->input('blogCategory'),
+                    'tag' => implode(',',  (array) $request->input('blogTags')),
+            ]);
+        }   
+        catch (Exception $e) {
+            Log::error($e->getMessage());
+            dd($e);
+            return redirect()->back()->with('error', $e->getMessage());
+        }
+
+        $success_status = "success";
+        $blogs = Blog::all();
+        return redirect()->route('blog', $blogs)->with('success', $success_status);
+        //return view('blog.blogs', compact('blogs', 'success_status'));
+    }
+
+    public function editBlogView(Request $request) {
+        $blogUsers = DB::table('blog_users')->get();
+
+        $blog = Blog::find($request->id);
+        $success_status = null;
+        return view('blog.edit-blog', compact('blogUsers', 'blog', 'success_status'));
+    }
+
+    public function deleteBlogView(Request $request) {
+        
+
+    }
+
+    public function viewBlog(Request $request) {
+        return Blog::find($request->input('id'));
+    }
+}
