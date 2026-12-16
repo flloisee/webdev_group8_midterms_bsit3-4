@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\BlogCategory;
 use App\Models\Blog;
 use App\Models\BlogUser;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
 
 class BlogController extends Controller
 {
@@ -55,7 +57,7 @@ class BlogController extends Controller
                     'title' => $request->input("blogTitle"),
                     'description' => $request->input("blogDesc"),
                     'body' => $request->input("blogBody"),
-                    'category' => $request->input('blogCategory'),
+                    'category' => $request->input('blogCategory') ?: null,
                     'tag' => implode(',',  (array) $request->input('blogTags')),
             ]);
         }   
@@ -79,14 +81,22 @@ class BlogController extends Controller
     }
 
     public function editBlog(Request $request, int $id) {
+        $validated = $request->validate([
+            'blogUser' => 'required|exists:blog_users,id',
+            'blogCategory' => ['nullable', Rule::enum(BlogCategory::class)],
+            'blogTitle' => 'required|string|max:255',
+            'blogDesc' => 'required|string|max:255',
+            'blogBody' => 'nullable|string',
+        ]);
+
         $oldBlog = Blog::findOrFail($id);
         $oldBlog->update([
-            'user_id'=> $request->input('blogUser'),
-            'category'=> $request->input('blogCategory'),
-            'title'=> $request->input('blogTitle'),
-            'description'=> $request->input('blogDesc'),
-            'body'=> $request->input('blogBody'),
-            'tag'=> implode(',', (array) $request->input('blogTags', [])),
+            'user_id' => $validated['blogUser'],
+            'category' => $validated['blogCategory'] ?? null,
+            'title' => $validated['blogTitle'],
+            'description' => $validated['blogDesc'],
+            'body' => $validated['blogBody'] ?? null,
+            'tag' => implode(',', (array) $request->input('blogTags', [])),
             ]);
         return redirect()->route('blog');
     }
