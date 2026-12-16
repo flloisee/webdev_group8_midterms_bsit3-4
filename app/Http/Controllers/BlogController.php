@@ -69,7 +69,6 @@ class BlogController extends Controller
         $success_status = "success";
         $blogs = Blog::all();
         return redirect()->route('blog', $blogs)->with('success', $success_status);
-        //return view('blog.blogs', compact('blogs', 'success_status'));
     }
 
     public function editBlogView(int $id) {

@@ -1,7 +1,6 @@
 @extends('common.blog.main')
 
 @section('content')
-
     <div class="flex-grow-1">
         <h1 class="fw-bolder my-2">{{$blog->title}}</h1>
         <span>
@@ -44,7 +43,5 @@
             @enderror
             <button class="btn btn-dark" type="submit">Post Comment</button>
         </form>
-        
     </div>
-
 @endsection
