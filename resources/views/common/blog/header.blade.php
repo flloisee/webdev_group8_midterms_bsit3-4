@@ -1,12 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    @vite(['resources/sass/app.scss', 'resources/js/app.js', 'resources/css/custom.css'])
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
+
     <nav class="navbar navbar-expand-lg bg-body-tertiary">
     <div class="container">
         <a class="navbar-brand h1 mb-0">MyBlog</a>
@@ -18,17 +10,17 @@
             <ul class="navbar-nav justify-content-center">
                 <li class="nav-item">
                 <a class="nav-link {{
-                    Route::is('blogsUserList') ? 'active text-primary' : '';
+                    Route::is('blogsUserList') ? 'active text-primary' : ''
                 }}" aria-current="page" href="{{route('blogsUserList')}}">Users</a>
                 </li>
                 <li class="nav-item">
                 <a class="nav-link {{
-                    Route::is('blog') ? 'active text-primary' : '';
+                    Route::is('blog') ? 'active text-primary' : ''
                 }}" aria-current="page" href="{{route('blog')}}">Blogs</a>
                 </li>
                 <li class="nav-item">
                 <a class="nav-link {{
-                    Route::is('blog.create') ? 'active text-primary' : '';
+                    Route::is('blog.create') ? 'active text-primary' : ''
                 }}" aria-current="page" href="{{route('blog.create')}}">New Blog</a>
                 </li>
             </ul>
@@ -36,6 +28,3 @@
         </div>
     </div>
 </nav>
-<hr>
-</body>
-</html>
