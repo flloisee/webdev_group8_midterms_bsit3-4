@@ -23,13 +23,13 @@
                 </li>
                 <li class="nav-item">
                 <a class="nav-link {{
-                    Route::is('blogs') ? 'active text-primary' : '';
-                }}" aria-current="page" href="{{route('blogs')}}">Blogs</a>
+                    Route::is('blog') ? 'active text-primary' : '';
+                }}" aria-current="page" href="{{route('blog')}}">Blogs</a>
                 </li>
                 <li class="nav-item">
                 <a class="nav-link {{
-                    Route::is('blogsCreate') ? 'active text-primary' : '';
-                }}" aria-current="page" href="{{route('blogsCreate')}}">New Blog</a>
+                    Route::is('blog.create') ? 'active text-primary' : '';
+                }}" aria-current="page" href="{{route('blog.create')}}">New Blog</a>
                 </li>
             </ul>
             </div>

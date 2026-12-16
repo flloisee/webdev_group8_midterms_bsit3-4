@@ -1,14 +1,13 @@
 <?php
 
-use App\Http\Controllers\BlogAdd;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BlogCreateUser;
 use App\Http\Controllers\BlogEditUser;
-use App\Http\Controllers\Blogs;
 use App\Http\Controllers\BlogUserList;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return redirect()->route('blogs');
+    return redirect()->route('blog');
 });
 
 # BLOGS ROUTES
@@ -27,11 +26,20 @@ Route::group(['prefix' => 'users'], function() {
     Route::post('{id}/edit', [BlogEditUser::class, 'editUser'])->name('blogsUpdateUser');
 });
 
-Route::get('blogs', [Blogs::class, 'index'])->name('blogs');
-Route::get('blogs/create', [BlogAdd::class, 'index'])->name('blogsCreate');
-Route::post('blogs/create', [BlogAdd::class, 'addBlog'])->name('blogsCreate');
+Route::group(['prefix'=> 'blogs'], function () {
+    Route::get('', [BlogController::class,'index'])->name('blog');
+
+    Route::get('create', [BlogController::class, 'addBlogView'])->name('blog.create');
+    Route::post('create', [BlogController::class, 'addBlog'])->name('blog.create');
+
+    Route::get('edit', [BlogController::class,'editBlogView'])->name('blog.edit');
+
+    Route::get('delete' , [BlogController::class,'deleteBlogView'])->name('blog.delete');
+
+    Route::get('{id}', [BlogController::class,'viewBlog'])->name('blog.view');
+});
 
 // 404 fallback
 Route::fallback(function() {
-    return redirect()->route('blogs');
+    return redirect()->route('blog');
 });

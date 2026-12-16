@@ -5,7 +5,7 @@
     <div>
         <h1 class="fw-bolder">Create blog</h1>
 
-        <form class="row" method="POST" action="{{route('blogsCreate')}}">
+        <form class="row" method="POST" action="{{route('blog.create')}}">
             @CSRF
             <div class="">
                 <label for="inputState" class="form-label">Author</label>
