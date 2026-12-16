@@ -93,7 +93,7 @@
             </div>
 
             <div>
-                @dump(session()->all())
+                <!-- @dump(session()->all()) -->
                 @if (session('statusFail'))
                     <div class="row mt-3">
                         <div class="p-3 text-danger-emphasis bg-danger-subtle rounded-3 mb-3">

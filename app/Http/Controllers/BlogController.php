@@ -42,9 +42,6 @@ class BlogController extends Controller
     public function addBlog(Request $request) {
         if ($request->input("blogUser") == "0" || $request->isNotFilled("blogTitle") || $request->isNotFilled("blogDesc")) {
             /* dd($request); */
-
-            $blogUsers = BlogUser::all();
-            //return view('blog.add-blog', compact('blogUsers', 'success_status'));
             return redirect()->route('blog.create')->with('statusFail', 'Blog failed to post.');
         } 
         
@@ -60,7 +57,7 @@ class BlogController extends Controller
         }   
         catch (Exception $e) {
             Log::error($e->getMessage());
-            dd($e);
+            /* dd($e); */
             return redirect()->back()->with('error', $e->getMessage());
         }
 
