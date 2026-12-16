@@ -10,12 +10,16 @@
 // Boostrap-icons
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
+:root{
+    font-family: 'Courier New', Courier, monospace;
+}
+
 .blog-card__desc {
     height: 3rem;
 }
 
 .blog-card {
-    height: 12rem;
+    height: 13rem;
 }
 
 .blog-category {
