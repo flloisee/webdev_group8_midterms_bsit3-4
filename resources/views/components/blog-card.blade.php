@@ -5,8 +5,8 @@
     'author'        => 'Unknown author',
     'date'          => null,
     'url'           => null,
-    'editUrl'       => '#',
-    'deleteUrl'     => '#',
+    'editUrl'       => null,
+    'deleteUrl'     => null,
 ])
 
 <article {{ $attributes->merge(['class' => 'blog-card card border-0 shadow-sm h-100']) }}>
@@ -29,7 +29,9 @@
                     {{ $author }}@if ($date)<span class="mx-1">&middot;</span>{{ $date }}@endif
                 </p>
                 <div class="d-flex gap-3">
-                    <a href="{{ $editUrl }}" class="blog-card__action blog-card__action--edit">Edit</a>
+                    @if ($editUrl)
+                        <a href="{{ $editUrl }}" class="blog-card__action blog-card__action--edit">Edit</a>
+                    @endif
                     <a href="{{ $deleteUrl }}" class="blog-card__action blog-card__action--delete">Delete</a>
                 </div>
             </div>
