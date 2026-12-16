@@ -70,12 +70,25 @@ class BlogController extends Controller
         //return view('blog.blogs', compact('blogs', 'success_status'));
     }
 
-    public function editBlogView(Request $request) {
+    public function editBlogView(int $id) {
         $blogUsers = DB::table('blog_users')->get();
 
-        $blog = Blog::find($request->id);
+        $blog = Blog::findOrFail($id);
         $success_status = null;
         return view('blog.edit-blog', compact('blogUsers', 'blog', 'success_status'));
+    }
+
+    public function editBlog(Request $request, int $id) {
+        $oldBlog = Blog::findOrFail($id);
+        $oldBlog->update([
+            'user_id'=> $request->input('blogUser'),
+            'category'=> $request->input('blogCategory'),
+            'title'=> $request->input('blogTitle'),
+            'description'=> $request->input('blogDesc'),
+            'body'=> $request->input('blogBody'),
+            'tag'=> implode(',', (array) $request->input('blogTags', [])),
+            ]);
+        return redirect()->route('blog');
     }
 
     public function deleteBlogView(Request $request) {

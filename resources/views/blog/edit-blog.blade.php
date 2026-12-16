@@ -7,7 +7,7 @@
     <div>
         <h1 class="h3 fw-bolder mb-4">Edit blog</h1>
 
-        <form method="POST" action="{{route('blog.create')}}">
+        <form method="POST" action="{{route('blog.update', ['id' => $blog->id])}}">
             @CSRF
             <div class="row g-3">
                 <div class="col-md-6">

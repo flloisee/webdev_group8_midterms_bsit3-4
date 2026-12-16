@@ -33,7 +33,8 @@ Route::group(['prefix'=> 'blogs'], function () {
     Route::get('create', [BlogController::class, 'addBlogView'])->name('blog.create');
     Route::post('create', [BlogController::class, 'addBlog'])->name('blog.create');
 
-    Route::get('edit', [BlogController::class,'editBlogView'])->name('blog.edit');
+    Route::get('{id}/edit', [BlogController::class,'editBlogView'])->name('blog.edit');
+    Route::post('{id}/edit', [BlogController::class,'editBlog'])->name('blog.update');
 
     Route::get('delete' , [BlogController::class,'deleteBlogView'])->name('blog.delete');
 
