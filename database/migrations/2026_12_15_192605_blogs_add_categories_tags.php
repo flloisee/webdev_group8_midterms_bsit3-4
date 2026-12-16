@@ -12,8 +12,8 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('blogs', function (Blueprint $table) {
-            $table->string('category')->nullable(true);
-            $table->string('tag')->nullable(true);
+            $table->string('category')->nullable(true)->change();
+            $table->string('tag')->nullable(true)->change();
         });
     }
 
