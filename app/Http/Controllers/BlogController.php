@@ -61,7 +61,6 @@ class BlogController extends Controller
         }   
         catch (Exception $e) {
             Log::error($e->getMessage());
-            dd($e);
             return redirect()->back()->with('error', $e->getMessage());
         }
 
