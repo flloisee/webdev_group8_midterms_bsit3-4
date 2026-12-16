@@ -84,7 +84,9 @@ class BlogController extends Controller
 
     }
 
-    public function viewBlog(Request $request) {
-        return Blog::find($request->input('id'));
-    }
+    public function viewBlog(int $blog_id) {
+        $blog = Blog::with(['comments.author', 'blog_user'])->findOrFail($blog_id);
+        $authors = BlogUser::all();
+        return view('blog.view', compact('blog', 'authors'));
+    }   
 }

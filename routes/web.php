@@ -4,6 +4,7 @@ use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BlogCreateUser;
 use App\Http\Controllers\BlogEditUser;
 use App\Http\Controllers\BlogUserList;
+use App\Http\Controllers\CommentController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -37,6 +38,7 @@ Route::group(['prefix'=> 'blogs'], function () {
     Route::get('delete' , [BlogController::class,'deleteBlogView'])->name('blog.delete');
 
     Route::get('{id}', [BlogController::class,'viewBlog'])->name('blog.view');
+    Route::post('{id}', [CommentController::class,'addComment'])->name('blog.view.comment');
 });
 
 // 404 fallback
