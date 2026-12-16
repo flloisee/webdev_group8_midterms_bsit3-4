@@ -11,12 +11,17 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('blog_user', function (Blueprint $table) {
-            $table->id()->autoIncrement();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->integer('status')->nullable(true);
-            $table->integer('name')->nullable(true);
+        Schema::table('blog_users', function (Blueprint $table) {
+            $table->id()->autoIncrement()->change();
+            $table->string('name')->change();
+            $table->string('email')->unique()->change();
+            $table->integer('status')->nullable(true)->change();
+            $table->integer('blog_id')->nullable(true)->change();
+        });
+
+        Schema::table('statuses', function (Blueprint $table) {
+            $table->id()->autoIncrement()->change();
+            $table->string('status')->change();
         });
     }
 
