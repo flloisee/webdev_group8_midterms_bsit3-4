@@ -41,7 +41,7 @@
                         :date="$blog->date ? \Carbon\Carbon::parse($blog->date)->format('M j') : null"
                         :url="route('blog.view', $blog->id)"
                         :edit-url="route('blog.edit', ['id'=>$blog->id])"
-                        :delete-url="route('blog', $blog->id.'delete')"
+                        :delete-url="route('blog.delete', $blog->id)"
                     />
                     </div>
                 </div>

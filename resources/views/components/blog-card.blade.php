@@ -30,7 +30,16 @@
                 </p>
                 <div class="d-flex gap-3">
                     <a href="{{ $editUrl }}" class="blog-card__action blog-card__action--edit">Edit</a>
-                    <a href="{{ $deleteUrl }}" class="blog-card__action blog-card__action--delete">Delete</a>
+                    <button type="button"
+                        class="blog-card__action blog-card__action--delete border-0 bg-transparent p-0"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteConfirmationModal"
+                        data-action="{{ $deleteUrl }}"
+                        data-title="Delete blog?"
+                        data-message="This blog will be moved to Trash. You can restore it later."
+                        data-button="Delete">
+                        Delete
+                    </button>
                 </div>
             </div>
         </div>

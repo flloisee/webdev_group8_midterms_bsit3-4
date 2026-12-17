@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('blog_users', function (Blueprint $table) {
+        /* Schema::table('blog_users', function (Blueprint $table) {
             $table->id()->autoIncrement()->change();
             $table->string('name')->change();
             $table->string('email')->unique()->change();
@@ -22,7 +22,8 @@ return new class extends Migration
         Schema::table('statuses', function (Blueprint $table) {
             $table->id()->autoIncrement()->change();
             $table->string('status')->change();
-        });
+        }); */
+        // base migration already creates these tables.
     }
 
     /**
@@ -30,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('blog_user');
+        //Schema::dropIfExists('blog_user'); // base migration already creates these tables.
     }
 };

@@ -6,6 +6,7 @@ use App\Http\Controllers\BlogEditUser;
 use App\Http\Controllers\BlogUserController;
 use App\Http\Controllers\BlogUserList;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\TrashController;
 
 Route::get('/', function () {
     return redirect()->route('blog');
@@ -35,10 +36,23 @@ Route::group(['prefix'=> 'blogs'], function () {
 
     Route::get('edit', [BlogController::class,'editBlogView'])->name('blog.edit');
 
-    Route::get('delete' , [BlogController::class,'deleteBlogView'])->name('blog.delete');
-
     Route::get('{id}', [BlogController::class,'viewBlog'])->name('blog.view');
 });
+
+
+# Trash
+Route::get('/trash', [TrashController::class, 'index'])->name('trash.index');
+
+# Blog deletion
+Route::delete('/blogs/{id}', [BlogController::class, 'deleteBlog'])->name('blog.delete');
+Route::patch('/blogs/{id}/restore', [BlogController::class, 'restoreBlog'])->name('blog.restore');
+Route::delete('/trash/blogs/{id}', [BlogController::class, 'forceDeleteBlog'])->name('blog.forceDelete');
+
+# User deletion
+Route::delete('/users/{id}', [BlogUserController::class, 'deleteUser'])->name('user.delete');
+Route::patch('/users/{id}/restore', [BlogUserController::class, 'restoreUser'])->name('user.restore');
+Route::delete('/trash/users/{id}', [BlogUserController::class, 'forceDeleteUser'])->name('user.forceDelete');
+
 
 // 404 fallback
 Route::fallback(function() {
