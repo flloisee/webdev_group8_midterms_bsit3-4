@@ -8,29 +8,35 @@ return new class extends Migration
 {
     public function up(): void
     {
-        Schema::create('statuses', function (Blueprint $table) {
-            $table->id();
-            $table->string('status');
-            $table->string('display_name');
-        });
+        if (! Schema::hasTable('statuses')) {
+            Schema::create('statuses', function (Blueprint $table) {
+                $table->id();
+                $table->string('status');
+                $table->string('display_name');
+            });
+        }
 
-        Schema::create('blog_users', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->unsignedBigInteger('status')->nullable();
-        });
+        if (! Schema::hasTable('blog_users')) {
+            Schema::create('blog_users', function (Blueprint $table) {
+                $table->id();
+                $table->string('name');
+                $table->string('email')->unique();
+                $table->unsignedBigInteger('status')->nullable();
+            });
+        }
 
-        Schema::create('blogs', function (Blueprint $table) {
-            $table->id();
-            $table->unsignedBigInteger('user_id')->nullable();
-            $table->string('title', 45);
-            $table->string('description', 255)->nullable();
-            $table->string('body', 256)->nullable();
-            $table->date('date')->nullable();
-            $table->string('category')->nullable();
-            $table->string('tag')->nullable()->default('');
-        });
+        if (! Schema::hasTable('blogs')) {
+            Schema::create('blogs', function (Blueprint $table) {
+                $table->id();
+                $table->unsignedBigInteger('user_id')->nullable();
+                $table->string('title', 45);
+                $table->string('description', 255)->nullable();
+                $table->string('body', 256)->nullable();
+                $table->date('date')->nullable();
+                $table->string('category')->nullable();
+                $table->string('tag')->nullable()->default('');
+            });
+        }
     }
 
     public function down(): void

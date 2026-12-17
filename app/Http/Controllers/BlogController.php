@@ -101,9 +101,9 @@ class BlogController extends Controller
 
     }
 
-    public function viewBlog(Request $request) {
+    /* public function viewBlog(Request $request) {
         return Blog::find($request->input('id'));
-    }
+    } */
 
 
     public function deleteBlog($id)

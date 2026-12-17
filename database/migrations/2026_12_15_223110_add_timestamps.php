@@ -11,10 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table("blogs", function (Blueprint $table) {
-            $table->timestamps();
-        });
-        //
+        if (! Schema::hasColumn('blogs', 'created_at')) {
+            Schema::table("blogs", function (Blueprint $table) {
+                $table->timestamps();
+            });
+        }
     }
 
     /**
@@ -22,8 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table("blogs", function (Blueprint $table) {
-            $table->dropColumn(["created_at", "updated_at"]);
-        });
+        if (Schema::hasColumn('blogs', 'created_at')) {
+            Schema::table("blogs", function (Blueprint $table) {
+                $table->dropColumn(["created_at", "updated_at"]);
+            });
+        }
     }
 };
