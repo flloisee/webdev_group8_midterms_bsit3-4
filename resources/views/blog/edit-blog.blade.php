@@ -4,10 +4,14 @@
 
 @section('content')
 
+    @php
+        $tags = array_values(array_filter(array_map('trim', explode(',', (string) $blog->tag))));
+    @endphp
+
     <div>
         <h1 class="h3 fw-bolder mb-4">Edit blog</h1>
 
-        <form method="POST" action="{{route('blog.create')}}">
+        <form method="POST" action="{{route('blog.update', ['id' => $blog->id])}}">
             @CSRF
             <div class="row g-3">
                 <div class="col-md-6">
@@ -44,19 +48,19 @@
                     <label class="form-label mb-2">Tags</label>
                     <div class="d-flex flex-wrap align-items-center gap-3">
                         <div class="form-check mb-0">
-                            <input class="form-check-input" type="checkbox" name="blogTags[]" value="eloquent" id="tagEloquent">
+                            <input class="form-check-input" type="checkbox" name="blogTags[]" value="eloquent" id="tagEloquent" @checked(in_array('eloquent', $tags))>
                             <label class="form-check-label" for="tagEloquent">#Eloquent</label>
                         </div>
                         <div class="form-check mb-0">
-                            <input class="form-check-input" type="checkbox" name="blogTags[]" value="beginner" id="tagBeginner">
+                            <input class="form-check-input" type="checkbox" name="blogTags[]" value="beginner" id="tagBeginner" @checked(in_array('beginner', $tags))>
                             <label class="form-check-label" for="tagBeginner">#beginner</label>
                         </div>
                         <div class="form-check mb-0">
-                            <input class="form-check-input" type="checkbox" name="blogTags[]" value="tips" id="tagTips">
+                            <input class="form-check-input" type="checkbox" name="blogTags[]" value="tips" id="tagTips" @checked(in_array('tips', $tags))>
                             <label class="form-check-label" for="tagTips">#tips</label>
                         </div>
                         <div class="form-check mb-0">
-                            <input class="form-check-input" type="checkbox" name="blogTags[]" value="database" id="tagDatabase">
+                            <input class="form-check-input" type="checkbox" name="blogTags[]" value="database" id="tagDatabase" @checked(in_array('database', $tags))>
                             <label class="form-check-label" for="tagDatabase">#database</label>
                         </div>
                     </div>

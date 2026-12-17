@@ -15,6 +15,10 @@ class Blog extends Model
         return $this->belongsTo(BlogUser::class, 'user_id')->withTrashed();
     }
 
+    public function comments() {
+        return $this->hasMany(Comment::class,'blog_id')->latest();
+    }
+
     protected $fillable = [
         'user_id', 'title', 'description', 'body', 'category', 'tag',
     ];

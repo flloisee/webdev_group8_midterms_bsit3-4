@@ -5,6 +5,7 @@ use App\Http\Controllers\BlogCreateUser;
 use App\Http\Controllers\BlogEditUser;
 use App\Http\Controllers\BlogUserController;
 use App\Http\Controllers\BlogUserList;
+use App\Http\Controllers\CommentController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\TrashController;
 
@@ -34,9 +35,11 @@ Route::group(['prefix'=> 'blogs'], function () {
     Route::get('create', [BlogController::class, 'addBlogView'])->name('blog.create');
     Route::post('create', [BlogController::class, 'addBlog'])->name('blog.create');
 
-    Route::get('edit', [BlogController::class,'editBlogView'])->name('blog.edit');
+    Route::get('{id}/edit', [BlogController::class,'editBlogView'])->name('blog.edit');
+    Route::post('{id}/edit', [BlogController::class,'editBlog'])->name('blog.update');
 
     Route::get('{id}', [BlogController::class,'viewBlog'])->name('blog.view');
+    Route::post('{id}', [CommentController::class,'addComment'])->name('blog.view.comment');
 });
 
 
