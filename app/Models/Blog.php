@@ -4,11 +4,15 @@ namespace App\Models;
 
 use App\Enums\BlogCategory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Blog extends Model
 {
-    public function blog_user() {
-        return $this->belongsTo(BlogUser::class, 'user_id'); // used to get the author name, how do models handle everything I swear I do this manually with nodejs
+    use SoftDeletes;
+
+    public function blog_user()
+    {
+        return $this->belongsTo(BlogUser::class, 'user_id')->withTrashed();
     }
 
     public function comments() {
@@ -16,14 +20,15 @@ class Blog extends Model
     }
 
     protected $fillable = [
-        'user_id', 'title','description','body','category','tag',
-    ] ;
+        'user_id', 'title', 'description', 'body', 'category', 'tag',
+    ];
 
     protected $casts = [
         'category' => BlogCategory::class
     ];
 
-    public function categoryLabel(): string {
+    public function categoryLabel(): string
+    {
         return $this->category?->label() ?? 'General';
     }
 }

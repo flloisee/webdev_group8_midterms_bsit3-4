@@ -76,7 +76,15 @@
                         <td>
                             <div class="d-flex">
                                 <a href="{{ route('blogsEditUser', $user->id) }}" class="btn text-primary ">Edit</a>
-                                <a href="#" class="btn text-danger">Delete</a>
+                                    <button type="button" class="btn text-danger"
+                                        data-bs-toggle="modal"
+                                        data-bs-target="#deleteConfirmationModal"
+                                        data-action="{{ route('user.delete', $user->id) }}"
+                                        data-title="Delete user?"
+                                        data-message="This user will be moved to Trash. You can restore them later."
+                                        data-button="Delete">
+                                        Delete
+                                    </button>
                                 
                             </div>
                         </td>
