@@ -50,6 +50,7 @@ Route::get('/trash', [TrashController::class, 'index'])->name('trash.index');
 Route::delete('/blogs/{id}', [BlogController::class, 'deleteBlog'])->name('blog.delete');
 Route::patch('/blogs/{id}/restore', [BlogController::class, 'restoreBlog'])->name('blog.restore');
 Route::delete('/trash/blogs/{id}', [BlogController::class, 'forceDeleteBlog'])->name('blog.forceDelete');
+Route::delete('/blogs/{blogId}/comments/{commentId}', [BlogController::class, 'forceDeleteBlogComment'])->name('blog.comment.delete');
 
 # User deletion
 Route::delete('/users/{id}', [BlogUserController::class, 'deleteUser'])->name('user.delete');

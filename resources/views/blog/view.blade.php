@@ -18,9 +18,23 @@
     <div class="flex-grow-1">   
         <h3 class="fw-bold">Comments ({{$blog->comments->count()}})</h3>
         @forelse ($blog->comments as $comment)
-            <div class="card m-1 p-1">
-                <span><label style="font-size:1rem; font-weight: bold;">{{$comment->author?->name ?? 'Unknown author'}}</label>  · <label class="text-secondary">{{$comment->created_at->diffForHumans()}}</label></span>   
-                <p>{{$comment->message}}</p>
+            <div class="card m-1 p-1 row">
+                <span><label style="font-size:1rem; font-weight: bold;">{{$comment->author?->name ?? 'Unknown author'}}</label> · <label class="text-secondary">{{$comment->created_at->diffForHumans()}}</label></span>   
+                <form method="POST", action="{{route('blog.comment.delete', [$blog->id, $comment->id])}}">
+                    @CSRF
+                    @method('DELETE')
+                    <button type="button"
+                        class="blog-card__action blog-card__action--delete border-0 bg-transparent p-0 text-danger"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteConfirmationModal"
+                        data-action="{{ route('blog.comment.delete', [$blog->id, $comment->id]) }}"
+                        data-title="Delete comment?"
+                        data-message="Are you sure you want to delete this comment?"
+                        data-button="Delete">
+                        Delete <!-- ts a mess bru idk hey it works tho -->
+                    </button>
+                </form>
+                <p >{{$comment->message}}</p>
             </div>
         @empty 
             <p>No comments.</p>

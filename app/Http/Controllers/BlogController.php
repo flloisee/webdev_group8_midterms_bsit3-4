@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\BlogCategory;
 use App\Models\Blog;
 use App\Models\BlogUser;
+use App\Models\Comment;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -96,15 +97,6 @@ class BlogController extends Controller
         return redirect()->route('blog');
     }
 
-    public function deleteBlogView(Request $request) {
-        
-
-    }
-
-    /* public function viewBlog(Request $request) {
-        return Blog::find($request->input('id'));
-    } */
-
 
     public function deleteBlog($id)
     {
@@ -138,4 +130,12 @@ class BlogController extends Controller
         $authors = BlogUser::all();
         return view('blog.view', compact('blog', 'authors'));
     }   
+
+    public function forceDeleteBlogComment($blogId, $commentId) {
+        Blog::findOrFail($blogId);
+        $comment = Comment::where('blog_id', $blogId)->findOrFail($commentId);
+        $comment->forceDelete();
+        
+        return back()->with('success', 'Comment deleted.');
+    }
 }
