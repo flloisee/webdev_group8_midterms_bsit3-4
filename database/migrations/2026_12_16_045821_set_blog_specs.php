@@ -11,13 +11,14 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table("blogs", function (Blueprint $table) {
-            $table->string("title")->change();
-            $table->string("description")->nullable()->change();
-            $table->string("category")->nullable()->change();
-            $table->string("tag")->nullable()->default('')->change();
-        });
-        //
+        if (Schema::hasTable('blogs')) {
+            Schema::table("blogs", function (Blueprint $table) {
+                $table->string("title")->change();
+                $table->string("description")->nullable()->change();
+                $table->string("category")->nullable()->change();
+                $table->string("tag")->nullable()->default('')->change();
+            });
+        }
     }
 
     /**
@@ -25,11 +26,13 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('blogs', function (Blueprint $table) {
-            $table->string('title', 45)->change();
-            $table->string('body', 256)->nullable()->change();
-            $table->string('category', 255)->nullable(false)->change();
-            $table->string('tag')->default(null)->change();
-        });
+        if (Schema::hasTable('blogs')) {
+            Schema::table('blogs', function (Blueprint $table) {
+                $table->string('title', 45)->change();
+                $table->string('body', 256)->nullable()->change();
+                $table->string('category', 255)->nullable(false)->change();
+                $table->string('tag')->default(null)->change();
+            });
+        }
     }
 };

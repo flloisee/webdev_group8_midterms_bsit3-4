@@ -29,9 +29,9 @@
                     {{ $author }}@if ($date)<span class="mx-1">&middot;</span>{{ $date }}@endif
                 </p>
                 <div class="d-flex gap-3">
-                    <a href="{{ $editUrl }}" class="blog-card__action blog-card__action--edit">Edit</a>
+                    <a href="{{ $editUrl }}" class="blog-card__action blog-card__action--edit text-decoration-none">Edit</a>
                     <button type="button"
-                        class="blog-card__action blog-card__action--delete border-0 bg-transparent p-0"
+                        class="blog-card__action blog-card__action--delete border-0 bg-transparent p-0 text-danger"
                         data-bs-toggle="modal"
                         data-bs-target="#deleteConfirmationModal"
                         data-action="{{ $deleteUrl }}"

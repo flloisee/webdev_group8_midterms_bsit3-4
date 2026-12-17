@@ -68,7 +68,7 @@ class BlogController extends Controller
     }
 
     public function editBlogView(int $id) {
-        $blogUsers = DB::table('blog_users')->get();
+        $blogUsers = BlogUser::all();
 
         $blog = Blog::findOrFail($id);
         $success_status = null;
@@ -101,9 +101,9 @@ class BlogController extends Controller
 
     }
 
-    public function viewBlog(Request $request) {
+    /* public function viewBlog(Request $request) {
         return Blog::find($request->input('id'));
-    }
+    } */
 
 
     public function deleteBlog($id)
