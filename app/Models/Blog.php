@@ -11,6 +11,10 @@ class Blog extends Model
         return $this->belongsTo(BlogUser::class, 'user_id'); // used to get the author name, how do models handle everything I swear I do this manually with nodejs
     }
 
+    public function comments() {
+        return $this->hasMany(Comment::class,'blog_id')->latest();
+    }
+
     protected $fillable = [
         'user_id', 'title','description','body','category','tag',
     ] ;

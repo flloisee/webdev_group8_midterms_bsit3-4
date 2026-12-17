@@ -10,17 +10,33 @@
 // Boostrap-icons
 @import "bootstrap-icons/font/bootstrap-icons.css";
 
+:root{
+    font-family: 'Courier New', Courier, monospace;
+}
+
 .blog-card__desc {
     height: 3rem;
 }
 
 .blog-card {
-    height: 12rem;
+    height: 13rem;
 }
 
 .blog-category {
     color: blueviolet;
     font-weight: bold;
+}
+
+.category {
+    color: rgb(125, 63, 179);   // or $purple (#6f42c1) from Bootstrap's palette
+    background-color: rgb(238, 223, 235);
+    border-radius: 5px;
+}
+
+.tags {
+    color: rgb(77, 137, 228);        // #0d6efd, same as text-primary
+    background-color: rgb(225, 237, 242);
+    border-radius: 5px;
 }
 
 .btn-xs {

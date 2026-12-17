@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\BlogCategory;
 use App\Models\Blog;
 use App\Models\BlogUser;
 use Exception;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
+use Illuminate\Validation\Rule;
 
 class BlogController extends Controller
 {
@@ -51,28 +53,47 @@ class BlogController extends Controller
                     'title' => $request->input("blogTitle"),
                     'description' => $request->input("blogDesc"),
                     'body' => $request->input("blogBody"),
-                    'category' => $request->input('blogCategory'),
+                    'category' => $request->input('blogCategory') ?: null,
                     'tag' => implode(',',  (array) $request->input('blogTags')),
             ]);
         }   
         catch (Exception $e) {
             Log::error($e->getMessage());
-            /* dd($e); */
             return redirect()->back()->with('error', $e->getMessage());
         }
 
         $success_status = "success";
         $blogs = Blog::all();
         return redirect()->route('blog', $blogs)->with('success', $success_status);
-        //return view('blog.blogs', compact('blogs', 'success_status'));
     }
 
-    public function editBlogView(Request $request) {
+    public function editBlogView(int $id) {
         $blogUsers = DB::table('blog_users')->get();
 
-        $blog = Blog::find($request->id);
+        $blog = Blog::findOrFail($id);
         $success_status = null;
         return view('blog.edit-blog', compact('blogUsers', 'blog', 'success_status'));
+    }
+
+    public function editBlog(Request $request, int $id) {
+        $validated = $request->validate([
+            'blogUser' => 'required|exists:blog_users,id',
+            'blogCategory' => ['nullable', Rule::enum(BlogCategory::class)],
+            'blogTitle' => 'required|string|max:255',
+            'blogDesc' => 'required|string|max:255',
+            'blogBody' => 'nullable|string',
+        ]);
+
+        $oldBlog = Blog::findOrFail($id);
+        $oldBlog->update([
+            'user_id' => $validated['blogUser'],
+            'category' => $validated['blogCategory'] ?? null,
+            'title' => $validated['blogTitle'],
+            'description' => $validated['blogDesc'],
+            'body' => $validated['blogBody'] ?? null,
+            'tag' => implode(',', (array) $request->input('blogTags', [])),
+            ]);
+        return redirect()->route('blog');
     }
 
     public function deleteBlogView(Request $request) {
@@ -80,7 +101,9 @@ class BlogController extends Controller
 
     }
 
-    public function viewBlog(Request $request) {
-        return Blog::find($request->input('id'));
-    }
+    public function viewBlog(int $blog_id) {
+        $blog = Blog::with(['comments.author', 'blog_user'])->findOrFail($blog_id);
+        $authors = BlogUser::all();
+        return view('blog.view', compact('blog', 'authors'));
+    }   
 }

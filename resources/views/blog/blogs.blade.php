@@ -9,7 +9,7 @@
             <a href="{{route('blog.create')}}" class="btn btn-dark justify-end col-md-2 d-inline-flex align-items-center justify-content-center" >New Blog</a>
         </div>
         <form action="{{route('blog')}}" method="GET">
-            <div class="d-flex align-items-center gap-2 w-100 mb-2">
+            <div class="d-flex align-items-center gap-1 w-100 mb-1">
                 <input type="text" class="flex-grow-1 min-w-0 border max-w-50 form-control" id="searchFilter" placeholder="Search title" name="q" value="{{request('q')}}">
                 <select class="border form-select" name="author">
                     <option value="">All authors</option>
@@ -39,9 +39,9 @@
                         :description="$blog->description"
                         :author="$blog->blog_user?->name ?? 'Unknown author'"
                         :date="$blog->date ? \Carbon\Carbon::parse($blog->date)->format('M j') : null"
-                        :url="route('blog.view', $blog->id)"
+                        :url="route('blog.view', ['id'=>$blog->id])"
                         :edit-url="route('blog.edit', ['id'=>$blog->id])"
-                        :delete-url="route('blog', $blog->id.'delete')"
+                        :delete-url="route('blog', ['id'=>$blog->id])"
                     />
                     </div>
                 </div>
@@ -61,9 +61,9 @@
                         @foreach ($blogs->getUrlRange(1, $blogs->lastPage()) as $page => $url)
                             <li class="page-item {{ $page === $blogs->currentPage() ? 'active' : '' }}">
                                 @if ($blogs->currentPage() == $page)
-                                    <a class="btn btn-dark" href="{{ $url }}">{{ $page }}</a>
+                                    <a class="btn btn-dark mx-1" href="{{ $url }}">{{ $page }}</a>
                                 @else
-                                    <a class="btn" href="{{ $url }}">{{ $page }}</a>
+                                    <a class="btn mx-1" href="{{ $url }}">{{ $page }}</a>
                                 @endif
                             </li>
                         @endforeach
