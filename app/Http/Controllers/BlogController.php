@@ -101,6 +101,38 @@ class BlogController extends Controller
 
     }
 
+    public function viewBlog(Request $request) {
+        return Blog::find($request->input('id'));
+    }
+
+
+    public function deleteBlog($id)
+    {
+        $blog = Blog::findOrFail($id);
+        $blog->delete();
+
+        return redirect()->route('blog')
+            ->with('success', 'Blog moved to Trash.');
+    }
+
+    public function restoreBlog($id)
+    {
+        $blog = Blog::onlyTrashed()->findOrFail($id);
+        $blog->restore();
+
+        return redirect()->route('trash.index')
+            ->with('success', 'Blog restored successfully.');
+    }
+
+    public function forceDeleteBlog($id)
+    {
+        $blog = Blog::withTrashed()->findOrFail($id);
+        $blog->forceDelete();
+
+        return redirect()->route('trash.index')
+            ->with('success', 'Blog permanently deleted.');
+    }
+
     public function viewBlog(int $blog_id) {
         $blog = Blog::with(['comments.author', 'blog_user'])->findOrFail($blog_id);
         $authors = BlogUser::all();

@@ -12,5 +12,6 @@
     <main class="my-3 container flex-grow-1 d-flex flex-column">
         @yield('content')
     </main>
+    @include('components.delete-confirmation')
 </body>
 </html>

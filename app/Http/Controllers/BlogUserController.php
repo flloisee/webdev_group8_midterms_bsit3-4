@@ -60,4 +60,39 @@ class BlogUserController extends Controller
 
         return redirect()->route('blogsUserList')->with('status', 'User successfully created.');
     }
+
+
+    public function deleteUser($id)
+    {
+        $user = BlogUser::findOrFail($id);
+        $user->delete();
+
+        return redirect()->route('blogsUserList')
+            ->with('status', 'User moved to Trash.');
+    }
+
+    public function restoreUser($id)
+    {
+        $user = BlogUser::onlyTrashed()->findOrFail($id);
+        $user->restore();
+
+        return redirect()->route('trash.index')
+            ->with('success', 'User restored successfully.');
+    }
+
+    public function forceDeleteUser($id)
+    {
+        $user = BlogUser::withTrashed()->findOrFail($id);
+
+        \App\Models\Blog::withTrashed()
+            ->where('user_id', $user->id)
+            ->get()
+            ->each(fn ($blog) => $blog->forceDelete());
+
+        $user->forceDelete();
+
+        return redirect()->route('trash.index')
+            ->with('success', 'User and their blogs permanently deleted.');
+    }
+
 }

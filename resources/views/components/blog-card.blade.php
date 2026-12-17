@@ -29,10 +29,17 @@
                     {{ $author }}@if ($date)<span class="mx-1">&middot;</span>{{ $date }}@endif
                 </p>
                 <div class="d-flex gap-3">
-                    @if ($editUrl)
-                        <a href="{{ $editUrl }}" class="blog-card__action blog-card__action--edit">Edit</a>
-                    @endif
-                    <a href="{{ $deleteUrl }}" class="blog-card__action blog-card__action--delete">Delete</a>
+                    <a href="{{ $editUrl }}" class="blog-card__action blog-card__action--edit">Edit</a>
+                    <button type="button"
+                        class="blog-card__action blog-card__action--delete border-0 bg-transparent p-0"
+                        data-bs-toggle="modal"
+                        data-bs-target="#deleteConfirmationModal"
+                        data-action="{{ $deleteUrl }}"
+                        data-title="Delete blog?"
+                        data-message="This blog will be moved to Trash. You can restore it later."
+                        data-button="Delete">
+                        Delete
+                    </button>
                 </div>
             </div>
         </div>
