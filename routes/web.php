@@ -3,6 +3,7 @@
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BlogCreateUser;
 use App\Http\Controllers\BlogEditUser;
+use App\Http\Controllers\BlogUserController;
 use App\Http\Controllers\BlogUserList;
 use App\Http\Controllers\CommentController;
 use Illuminate\Support\Facades\Route;
@@ -16,15 +17,15 @@ Route::get('/', function () {
 # User Group
 Route::group(['prefix' => 'users'], function() {
     # User list
-    Route::get('', [BlogUserList::class, 'index'])->name('blogsUserList');
+    Route::get('', [BlogUserController::class, 'showUserList'])->name('blogsUserList');
 
     # Create user
-    Route::get('/create', [BlogCreateUser::class, 'index'])->name('blogsCreateUser');
-    Route::post('/create', [BlogCreateUser::class, 'addUser'])->name('blogsCreateUser');
+    Route::get('/create', [BlogUserController::class, 'showCreateUser'])->name('blogsCreateUser');
+    Route::post('/create', [BlogUserController::class, 'addUser'])->name('blogsCreateUser');
 
     # Edit user
-    Route::get('{id}/edit', [BlogEditUser::class, 'index'])->name('blogsEditUser');
-    Route::post('{id}/edit', [BlogEditUser::class, 'editUser'])->name('blogsUpdateUser');
+    Route::get('{id}/edit', [BlogUserController::class, 'showEditUser'])->name('blogsEditUser');
+    Route::post('{id}/edit', [BlogUserController::class, 'editUser'])->name('blogsUpdateUser');
 });
 
 Route::group(['prefix'=> 'blogs'], function () {

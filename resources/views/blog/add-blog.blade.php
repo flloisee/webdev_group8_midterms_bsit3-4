@@ -93,16 +93,11 @@
             </div>
 
             <div>
-                @if ($success_status == "failed")
+                <!-- @dump(session()->all()) -->
+                @if (session('statusFail'))
                     <div class="row mt-3">
                         <div class="p-3 text-danger-emphasis bg-danger-subtle rounded-3 mb-3">
-                            Blog failed to post.
-                        </div>
-                    </div>
-                @elseif ($success_status == "success")
-                    <div class="row mt-3">
-                        <div class="p-3 text-success-emphasis bg-success-subtle rounded-3 mb-3">
-                            Blog successfully posted.
+                            {{ session('statusFail') }}
                         </div>
                     </div>
                 @endif

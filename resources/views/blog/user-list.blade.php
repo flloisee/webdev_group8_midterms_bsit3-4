@@ -31,7 +31,7 @@
                 <div class="col-2">
                     <div class="input-group mb-3">
                         <select class="form-select" id="inputGroupSelect01" name="status_id">
-                            <option value="" @selected(request('status_id') === 'none')>No Status</option>
+                            <option value="no_status" @selected(request('status_id') === 'none')>No Status</option>
                             @foreach ($statuses as $status)
                                 <option value="{{ $status->id }}" @selected(request('status_id') == $status->id)>
                                     {{ $status->status }}

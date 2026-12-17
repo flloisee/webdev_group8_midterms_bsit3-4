@@ -37,20 +37,16 @@ class BlogController extends Controller
 
 
     public function addBlogView() {
-        $blogUsers = DB::table('blog_users')->get();
-        $success_status = null;
-        return view('blog.add-blog', compact('blogUsers', 'success_status'));
+        $blogUsers = BlogUser::all();
+        return view('blog.add-blog', compact('blogUsers'));
     }
 
     public function addBlog(Request $request) {
-
         if ($request->input("blogUser") == "0" || $request->isNotFilled("blogTitle") || $request->isNotFilled("blogDesc")) {
-            $success_status = "failed";
-
-            $blogs = DB::table('blog_users')->get();
-            return view('blog.add-blog', compact('blogs', 'success_status'));
+            /* dd($request); */
+            return redirect()->route('blog.create')->with('statusFail', 'Blog failed to post.');
         } 
-
+        
         try {
             Blog::create([
                     'user_id' => $request->input("blogUser"),
