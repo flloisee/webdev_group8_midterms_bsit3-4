@@ -68,7 +68,7 @@ class BlogController extends Controller
     }
 
     public function editBlogView(int $id) {
-        $blogUsers = DB::table('blog_users')->get();
+        $blogUsers = BlogUser::all();
 
         $blog = Blog::findOrFail($id);
         $success_status = null;
